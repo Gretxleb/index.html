@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul Sengel — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#080808;--bg2:#0f0f0f;--surface:#1a1a1a;--surface2:#222;--border:rgba(255,255,255,0.07);--border-glow:rgba(139,92,246,0.3);--purple:#8b5cf6;--purple-light:#a78bfa;--blue:#3b82f6;--blue-light:#60a5fa;--cyan:#06b6d4;--text:#f0f0f0;--text-muted:#888;--text-dim:#555;--font-display:'Syne',sans-serif;--font-body:'DM Sans',sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:9999}
+    .ambient{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;animation:drift 20s ease-in-out infinite alternate}
+    .ambient-1{width:600px;height:600px;background:rgba(139,92,246,0.08);top:-200px;left:-200px}
+    .ambient-2{width:500px;height:500px;background:rgba(59,130,246,0.07);bottom:10%;right:-150px;animation-delay:-10s}
+    .ambient-3{width:400px;height:400px;background:rgba(6,182,212,0.05);top:50%;left:40%;animation-delay:-5s}
+    @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.05)}}
+    .container{max-width:960px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+    section{padding:80px 0}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}.reveal-d4{transition-delay:0.4s}.reveal-d5{transition-delay:0.5s}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(8,8,8,0.6);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,var(--purple-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.02em;text-transform:uppercase;transition:color 0.2s}
+    .nav-links a:hover{color:var(--text)}
+    .lang-switch{display:flex;gap:6px}
+    .lang-btn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-muted);font-size:0.75rem;font-weight:600;padding:3px 8px;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+    .lang-btn.active,.lang-btn:hover{border-color:var(--purple);color:var(--purple-light)}
+    @media(max-width:600px){.nav-links{display:none}}
+    #hero{padding-top:140px;padding-bottom:80px;text-align:center;position:relative}
+    .avatar-ring{width:140px;height:140px;border-radius:50%;margin:0 auto 28px;padding:3px;background:linear-gradient(135deg,var(--purple),var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;animation:ring-pulse 4s ease-in-out infinite}
+    @keyframes ring-pulse{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,0.3),0 0 30px rgba(139,92,246,0.15)}50%{box-shadow:0 0 0 8px rgba(139,92,246,0),0 0 50px rgba(139,92,246,0.25)}}
+    .avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden}
+    .avatar-inner img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%}
+    .avatar-fallback{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#2a1a5e,#0d2547);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2.2rem;font-weight:800;background-image:linear-gradient(135deg,#a78bfa,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-name{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-0.04em;line-height:1.05;margin-bottom:12px;background:linear-gradient(135deg,#fff 30%,#c4b5fd 70%,#93c5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-subtitle{font-size:0.95rem;color:var(--text-muted);font-weight:400;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+    .dot{width:3px;height:3px;border-radius:50%;background:var(--purple);display:inline-block}
+    .hero-contact{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:28px;font-size:0.85rem}
+    .hero-contact a{color:var(--text-muted);text-decoration:none;transition:color 0.2s}
+    .hero-contact a:hover{color:var(--purple-light)}
+    .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:100px;font-family:var(--font-body);font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;border:none;transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s,background 0.2s;letter-spacing:0.01em}
+    .btn:hover{transform:scale(1.06) translateY(-1px)}
+    .btn:active{transform:scale(0.97)}
+    .btn-primary{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;box-shadow:0 4px 20px rgba(139,92,246,0.35)}
+    .btn-primary:hover{box-shadow:0 6px 30px rgba(139,92,246,0.5)}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);backdrop-filter:blur(8px)}
+    .btn-outline:hover{border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.08)}
+    .btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+    .btn-ghost:hover{border-color:rgba(59,130,246,0.4);background:rgba(59,130,246,0.08);color:var(--text)}
+    .sec-label{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple-light);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .sec-label::before{content:'';width:20px;height:1px;background:var(--purple)}
+    .sec-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:48px}
+    .sec-title span{background:linear-gradient(135deg,var(--purple-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(min-width:500px){.hgrid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:768px){.hgrid{grid-template-columns:repeat(5,1fr)}}
+    .hcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:default;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),border-color 0.3s,box-shadow 0.3s;position:relative;overflow:hidden;text-align:center}
+    .hcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.05),rgba(59,130,246,0.05));opacity:0;transition:opacity 0.3s}
+    .hcard:hover{transform:scale(1.06) translateY(-4px);border-color:var(--border-glow);box-shadow:0 8px 40px rgba(139,92,246,0.15)}
+    .hcard:hover::before{opacity:1}
+    .hicon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;position:relative;z-index:1}
+    .hname{font-family:var(--font-display);font-size:0.8rem;font-weight:700;color:var(--text);position:relative;z-index:1;line-height:1.3}
+    .h1 .hicon{background:linear-gradient(135deg,#4f46e5,#7c3aed)}.h2 .hicon{background:linear-gradient(135deg,#2563eb,#0891b2)}.h3 .hicon{background:linear-gradient(135deg,#db2777,#9333ea)}.h4 .hicon{background:linear-gradient(135deg,#059669,#0891b2)}.h5 .hicon{background:linear-gradient(135deg,#d97706,#dc2626)}
+    #about{border-top:1px solid var(--border)}
+    .agrid{display:grid;grid-template-columns:1fr;gap:40px}
+    @media(min-width:768px){.agrid{grid-template-columns:1fr 1fr;align-items:start}}
+    .atext p{color:var(--text-muted);font-size:1rem;line-height:1.8;margin-bottom:16px}
+    .atext p strong{color:var(--text);font-weight:500}
+    .atext em{color:var(--purple-light);font-style:normal}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .scard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;transition:border-color 0.3s,transform 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+    .scard:hover{border-color:var(--border-glow);transform:scale(1.03)}
+    .snum{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-0.04em;background:linear-gradient(135deg,var(--purple-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px}
+    .slabel{font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:500}
+    .skills{margin-top:8px;display:flex;flex-direction:column;gap:14px}
+    .skill-row{display:flex;flex-direction:column;gap:5px}
+    .skill-meta{display:flex;justify-content:space-between;font-size:0.82rem}
+    .skill-name{color:var(--text);font-weight:500}
+    .skill-pct{color:var(--text-dim)}
+    .skill-bar{height:4px;background:var(--surface2);border-radius:100px;overflow:hidden}
+    .skill-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--purple),var(--blue));width:0;transition:width 1.2s cubic-bezier(0.16,1,0.3,1)}
+    .avail{background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(59,130,246,0.08));border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+    .avail-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:pdot 2s infinite;flex-shrink:0}
+    @keyframes pdot{0%,100%{box-shadow:0 0 4px #22c55e}50%{box-shadow:0 0 12px #22c55e}}
+    .avail-text{color:var(--text);font-size:0.9rem}
+    .avail-text strong{color:var(--purple-light)}
+    .lang-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    @media(max-width:600px){.lang-cards{grid-template-columns:1fr}}
+    .lcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;transition:border-color 0.3s,transform 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+    .lcard:hover{border-color:var(--border-glow);transform:translateY(-4px)}
+    .lflag{font-size:2rem;margin-bottom:8px}
+    .lname{font-family:var(--font-display);font-weight:700;font-size:0.95rem;margin-bottom:4px}
+    .llevel{font-size:0.78rem;color:var(--text-muted)}
+    #experience{border-top:1px solid var(--border)}
+    .timeline{position:relative;padding-left:28px}
+    .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--purple),transparent)}
+    .titem{position:relative;padding-bottom:48px}
+    .titem:last-child{padding-bottom:0}
+    .tdot{position:absolute;left:-24px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--purple);transition:background 0.3s,box-shadow 0.3s}
+    .titem:hover .tdot{background:var(--purple);box-shadow:0 0 12px var(--purple)}
+    .thead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+    .trole{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+    .tperiod{font-size:0.78rem;color:var(--purple-light);background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);padding:3px 10px;border-radius:100px;font-weight:500;white-space:nowrap}
+    .tco{font-size:0.85rem;color:var(--text-muted);margin-bottom:10px}
+    .tdesc{font-size:0.9rem;color:var(--text-dim);line-height:1.7}
+    .ttags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .tag{font-size:0.73rem;color:var(--text-muted);background:var(--surface);border:1px solid var(--border);padding:3px 10px;border-radius:100px;font-weight:500;letter-spacing:0.02em;transition:border-color 0.2s,color 0.2s}
+    .titem:hover .tag{border-color:rgba(139,92,246,0.25);color:var(--text)}
+    footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;position:relative;z-index:1}
+    .fname{font-family:var(--font-display);font-size:1.1rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:8px;background:linear-gradient(135deg,var(--purple-light),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .fmeta{font-size:0.8rem;color:var(--text-dim);letter-spacing:0.03em}
+    .glow-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:0 auto 48px}
+    #progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan));z-index:200;transform-origin:left;transform:scaleX(0);transition:transform 0.1s linear}
+    .de-only,.ru-only{transition:opacity 0.2s}
+    body.lang-ru .de-only{display:none!important}
+    body:not(.lang-ru) .ru-only{display:none!important}
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<nav>
+  <div class="nav-logo">PS</div>
+  <ul class="nav-links">
+    <li><a href="#highlights" class="de-only">Skills</a><a href="#highlights" class="ru-only">Навыки</a></li>
+    <li><a href="#about" class="de-only">Über mich</a><a href="#about" class="ru-only">О себе</a></li>
+    <li><a href="#experience" class="de-only">Erfahrung</a><a href="#experience" class="ru-only">Опыт</a></li>
+  </ul>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="avatar-ring reveal">
+      <div class="avatar-inner">
+        <div class="avatar-fallback">PS</div>
+      </div>
+    </div>
+    <h1 class="hero-name reveal reveal-d1">Paul Sengel</h1>
+    <div class="hero-subtitle reveal reveal-d2">
+      <span class="de-only">IT Support</span><span class="ru-only">IT-поддержка</span>
+      <span class="dot"></span>
+      <span class="de-only">Android TV Experte</span><span class="ru-only">Android TV</span>
+      <span class="dot"></span>
+      <span class="de-only">Kundenberater</span><span class="ru-only">Консультант</span>
+      <span class="dot"></span>
+      <span class="de-only">Nürnberg</span><span class="ru-only">Нюрнберг</span>
+    </div>
+    <div class="hero-contact reveal reveal-d2">
+      <a href="tel:+4917632237027">📞 0176 3223 7027</a>
+      <a href="mailto:paulsengel22@gmail.com">✉️ paulsengel22@gmail.com</a>
+      <a href="https://maps.google.com/?q=Nürnberg" target="_blank">📍 <span class="de-only">Nürnberg · Sofort verfügbar</span><span class="ru-only">Нюрнберг · Готов немедленно</span></a>
+      <span>🚗 <span class="de-only">Führerschein Kl. B · Eigenes Auto</span><span class="ru-only">Права кат. B · Собственное авто</span></span>
+    </div>
+    <div class="hero-btns reveal reveal-d3">
+      <a href="mailto:paulsengel22@gmail.com" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="de-only">Kontakt aufnehmen</span><span class="ru-only">Написать</span>
+      </a>
+      <a href="tel:+4917632237027" class="btn btn-outline">
+        📞 0176 3223 7027
+      </a>
+      <a href="#" onclick="alert(document.body.classList.contains('lang-ru') ? 'Резюме загружается...' : 'Lebenslauf wird heruntergeladen...'); return false;" class="btn btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span class="de-only">Lebenslauf (PDF)</span><span class="ru-only">Резюме (PDF)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label de-only">Was ich kann</div>
+      <div class="sec-label ru-only">Компетенции</div>
+      <h2 class="sec-title de-only">Fachgebiete & <span>Stärken</span></h2>
+      <h2 class="sec-title ru-only">Направления & <span>Сильные стороны</span></h2>
+    </div>
+    <div class="hgrid">
+      <div class="hcard h1 reveal reveal-d1"><div class="hicon">📺</div><div class="hname de-only">Android TV / Fire TV</div><div class="hname ru-only">Android TV / Fire TV</div></div>
+      <div class="hcard h2 reveal reveal-d2"><div class="hicon">🌐</div><div class="hname de-only">Netzwerk LAN/WLAN</div><div class="hname ru-only">Сети LAN/WLAN</div></div>
+      <div class="hcard h3 reveal reveal-d3"><div class="hicon">⚙️</div><div class="hname de-only">APK Anpassungen</div><div class="hname ru-only">APK-адаптации</div></div>
+      <div class="hcard h4 reveal reveal-d4"><div class="hicon">🛠️</div><div class="hname de-only">Geräte-Setup</div><div class="hname ru-only">Настройка устройств</div></div>
+      <div class="hcard h5 reveal reveal-d5"><div class="hicon">🗣️</div><div class="hname de-only">3 Sprachen</div><div class="hname ru-only">3 языка</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label de-only">Über mich</div>
+      <div class="sec-label ru-only">Обо мне</div>
+      <h2 class="sec-title de-only">Wer ich <span>bin</span></h2>
+      <h2 class="sec-title ru-only">Кто я <span>такой</span></h2>
+    </div>
+    <div class="avail reveal">
+      <div class="avail-dot"></div>
+      <div class="avail-text de-only"><strong>Sofort verfügbar</strong> — Eigenes Auto · Führerschein Kl. B · Nürnberg & Umgebung</div>
+      <div class="avail-text ru-only"><strong>Готов приступить немедленно</strong> — Собственное авто · Права кат. B · Нюрнберг и окрестности</div>
+    </div>
+    <div class="agrid">
+      <div class="atext reveal">
+        <p class="de-only">Ich bin Paul — ein <strong>Technik-Allrounder</strong> aus Nürnberg mit fundierter Praxis in Android TV, Smart-TVs (Samsung, LG), Netzwerktechnik (LAN/WLAN) sowie APK-Anpassungen für TV-Systeme.</p>
+        <p class="de-only">Durch <em>14 Jahre als Taxifahrer</em> in Nürnberg habe ich ausgeprägte Kundenorientierung, Zuverlässigkeit und Kommunikationsstärke entwickelt — auch mit <strong>internationaler Kundschaft</strong>. Ausgebildeter <em>Kaufmann für Bürokommunikation</em>.</p>
+        <p class="ru-only">Я Пол — <strong>универсальный технический специалист</strong> из Нюрнберга с практическими знаниями Android TV, Smart-TV (Samsung, LG), сетей (LAN/WLAN) и APK-адаптации для ТВ-систем.</p>
+        <p class="ru-only">За <em>14 лет работы таксистом</em> в Нюрнберге я развил высокую клиентоориентированность, надёжность и коммуникативные навыки — включая работу с <strong>иностранными клиентами</strong>. Образование: <em>коммерческий работник делопроизводства</em>.</p>
+        <div class="skills">
+          <div class="skill-row"><div class="skill-meta"><span class="skill-name de-only">Android TV / Smart TV</span><span class="skill-name ru-only">Android TV / Smart TV</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span class="skill-name de-only">Netzwerktechnik LAN/WLAN</span><span class="skill-name ru-only">Сети LAN/WLAN</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span class="skill-name de-only">APK-Anpassungen (Repack)</span><span class="skill-name ru-only">APK-адаптации (Repack)</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span class="skill-name">Windows / Android / Chromebook</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+        </div>
+        <div class="lang-cards">
+          <div class="lcard"><div class="lflag">🇩🇪</div><div class="lname de-only">Deutsch</div><div class="lname ru-only">Немецкий</div><div class="llevel de-only">Fließend</div><div class="llevel ru-only">Свободно</div></div>
+          <div class="lcard"><div class="lflag">🇷🇺</div><div class="lname de-only">Russisch</div><div class="lname ru-only">Русский</div><div class="llevel de-only">Muttersprache</div><div class="llevel ru-only">Родной язык</div></div>
+          <div class="lcard"><div class="lflag">🇬🇧</div><div class="lname de-only">Englisch</div><div class="lname ru-only">Английский</div><div class="llevel de-only">Gut (Alltag)</div><div class="llevel ru-only">Хороший (бытовой)</div></div>
+        </div>
+      </div>
+      <div class="stats reveal reveal-d2">
+        <div class="scard"><div class="snum">14</div><div class="slabel de-only">Jahre Kundenerfahrung</div><div class="slabel ru-only">Лет клиентского опыта</div></div>
+        <div class="scard"><div class="snum">3</div><div class="slabel de-only">Sprachen</div><div class="slabel ru-only">Языка</div></div>
+        <div class="scard"><div class="snum">∞</div><div class="slabel de-only">Probleme gelöst</div><div class="slabel ru-only">Решённых проблем</div></div>
+        <div class="scard"><div class="snum">100%</div><div class="slabel de-only">Sofort verfügbar</div><div class="slabel ru-only">Готов немедленно</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label de-only">Karriere</div>
+      <div class="sec-label ru-only">Карьера</div>
+      <h2 class="sec-title de-only">Meine <span>Erfahrung</span></h2>
+      <h2 class="sec-title ru-only">Мой <span>Опыт</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="titem reveal">
+        <div class="tdot"></div>
+        <div class="thead">
+          <div class="trole de-only">IT Support / Technische Tätigkeiten</div>
+          <div class="trole ru-only">IT-поддержка / Технические работы</div>
+          <div class="tperiod de-only">laufend</div>
+          <div class="tperiod ru-only">по настоящее время</div>
+        </div>
+        <div class="tco de-only">Freelance · Nürnberg & Umgebung</div>
+        <div class="tco ru-only">Фриланс · Нюрнберг и окрестности</div>
+        <div class="tdesc de-only">TV-, Streaming- & Netzwerk-Einrichtung für Kunden. Android-/Fire-TV Konfiguration & Fehlerbehebung vor Ort. APK-Anpassungen (Repack/Rebranding) für Android TV-Systeme — Icon, Ressourcen, UI. Geräte-Setup und Fehlerdiagnose direkt beim Kunden.</div>
+        <div class="tdesc ru-only">Настройка ТВ, стриминга и сети у клиентов. Конфигурация и устранение неполадок Android-/Fire-TV на месте. APK-адаптации (Repack/Rebranding) для Android TV-систем — иконки, ресурсы, UI. Настройка устройств и диагностика неполадок у клиента.</div>
+        <div class="ttags"><span class="tag">Android TV</span><span class="tag">Fire TV</span><span class="tag">Google TV</span><span class="tag">Smart TV</span><span class="tag">LAN/WLAN</span><span class="tag">APK</span><span class="tag">Samsung</span><span class="tag">LG</span><span class="tag">Router</span></div>
+      </div>
+      <div class="titem reveal reveal-d1">
+        <div class="tdot"></div>
+        <div class="thead">
+          <div class="trole de-only">Taxifahrer / Bolt-Fahrer</div>
+          <div class="trole ru-only">Таксист / Водитель Bolt</div>
+          <div class="tperiod">ca. 2010 — 2024</div>
+        </div>
+        <div class="tco de-only">Selbstständig · Nürnberg & Umgebung</div>
+        <div class="tco ru-only">Самозанятый · Нюрнберг и окрестности</div>
+        <div class="tdesc de-only">14 Jahre Kundenservice für internationale Kundschaft auf Deutsch, Russisch und Englisch. Selbstständige Tourenplanung und ausgeprägte Ortskenntnis in Nürnberg. Zuverlässige, termintreue Arbeit über ein Jahrzehnt — auch bei Bolt.</div>
+        <div class="tdesc ru-only">14 лет обслуживания международных клиентов на немецком, русском и английском языках. Самостоятельное планирование маршрутов и отличное знание Нюрнберга. Надёжная, пунктуальная работа на протяжении более десяти лет — включая Bolt.</div>
+        <div class="ttags"><span class="tag de-only">Kundenservice</span><span class="tag ru-only">Клиентский сервис</span><span class="tag de-only">Selbstständig</span><span class="tag ru-only">Самозанятость</span><span class="tag de-only">Zuverlässigkeit</span><span class="tag ru-only">Надёжность</span><span class="tag de-only">Kommunikation</span><span class="tag ru-only">Коммуникация</span></div>
+      </div>
+      <div class="titem reveal reveal-d2">
+        <div class="tdot"></div>
+        <div class="thead">
+          <div class="trole de-only">Pizzafahrer</div>
+          <div class="trole ru-only">Курьер (доставка пиццы)</div>
+          <div class="tperiod">ca. 2007 — 2010</div>
+        </div>
+        <div class="tco de-only">Verschiedene Betriebe · Deutschland</div>
+        <div class="tco ru-only">Различные заведения · Германия</div>
+        <div class="tdesc de-only">Termingerechte Auslieferung, direkter Kundenkontakt. Grundlage für Zuverlässigkeit und Zeitmanagement.</div>
+        <div class="tdesc ru-only">Своевременная доставка, прямой контакт с клиентами. Основа надёжности и тайм-менеджмента.</div>
+        <div class="ttags"><span class="tag de-only">Pünktlichkeit</span><span class="tag ru-only">Пунктуальность</span><span class="tag de-only">Kundenkontakt</span><span class="tag ru-only">Контакт с клиентами</span></div>
+      </div>
+      <div class="titem reveal reveal-d3">
+        <div class="tdot"></div>
+        <div class="thead">
+          <div class="trole de-only">Pizzabäcker</div>
+          <div class="trole ru-only">Пиццамейкер</div>
+          <div class="tperiod">ca. 2004 — 2007</div>
+        </div>
+        <div class="tco de-only">Verschiedene Betriebe · Deutschland</div>
+        <div class="tco ru-only">Различные заведения · Германия</div>
+        <div class="tdesc de-only">Gerätebedienung, Qualitätskontrolle, Teamarbeit.</div>
+        <div class="tdesc ru-only">Работа с оборудованием, контроль качества, командная работа.</div>
+        <div class="ttags"><span class="tag de-only">Teamarbeit</span><span class="tag ru-only">Командная работа</span><span class="tag de-only">Qualitätskontrolle</span><span class="tag ru-only">Контроль качества</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="glow-line"></div>
+  <div class="fname">Paul Sengel</div>
+  <div class="fmeta de-only">Nürnberg · 0176 3223 7027 · paulsengel22@gmail.com · Sofort verfügbar</div>
+  <div class="fmeta ru-only">Нюрнберг · 0176 3223 7027 · paulsengel22@gmail.com · Готов немедленно</div>
+  <div class="fmeta" style="margin-top:12px;">© 2025 Paul Sengel</div>
+</footer>
+
+<script>
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY, d = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${s/d})`;
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.skill-fill').forEach(f => {
+          const w = f.getAttribute('data-width');
+          if (w) setTimeout(() => { f.style.width = w + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => obs.observe(el));
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    });
+  });
+  function setLang(lang) {
+    document.body.classList.toggle('lang-ru', lang === 'ru');
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  }
+</script>
+</body>
+</html>
